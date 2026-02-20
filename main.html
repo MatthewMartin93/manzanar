@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manzanar: Voices Behind the Wire</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #0e0e0e;
+            --color-bg-light: #1a1a1a;
+            --color-bg-card: #222222;
+            --color-text: #e8e0d5;
+            --color-text-muted: #9a9087;
+            --color-accent: #c4975a;
+            --color-accent-light: #d4aa6a;
+            --color-border: #333;
+            --color-sepia: #d4c5a9;
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-accent-light);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(14, 14, 14, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(196, 151, 90, 0.15);
+            transition: all 0.4s;
+        }
+
+        nav.scrolled {
+            background: rgba(14, 14, 14, 0.96);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--color-accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--color-accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-text);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--color-text);
+            transition: 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(70%) brightness(0.35) contrast(1.1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(14, 14, 14, 0.3) 0%,
+                rgba(14, 14, 14, 0.6) 60%,
+                rgba(14, 14, 14, 1) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 24px;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.8rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 1s 0.3s forwards;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--color-text);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeUp 1s 0.6s forwards;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--color-accent);
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            opacity: 0;
+            animation: fadeUp 1s 0.9s forwards;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 14px 40px;
+            border: 1px solid var(--color-accent);
+            color: var(--color-accent);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.4s;
+            opacity: 0;
+            animation: fadeUp 1s 1.2s forwards;
+        }
+
+        .hero-cta:hover {
+            background: var(--color-accent);
+            color: var(--color-bg);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            animation: fadeIn 1s 2s forwards;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--color-accent), transparent);
+            animation: scrollPulse 2s infinite;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 400;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            color: var(--color-text-muted);
+            max-width: 650px;
+            font-size: 1.05rem;
+            margin-bottom: 60px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--color-accent);
+            margin: 60px auto;
+        }
+
+        /* ===== CONTEXT / HISTORY SECTION ===== */
+        .context {
+            background: var(--color-bg-light);
+        }
+
+        .context-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .context-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .context-image img {
+            width: 100%;
+            filter: grayscale(60%) sepia(20%);
+            transition: filter 0.5s;
+        }
+
+        .context-image:hover img {
+            filter: grayscale(30%) sepia(10%);
+        }
+
+        .context-image .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            font-style: italic;
+        }
+
+        .context-text p {
+            margin-bottom: 20px;
+            color: var(--color-text-muted);
+        }
+
+        .context-text p:first-of-type::first-letter {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            float: left;
+            line-height: 1;
+            margin-right: 12px;
+            color: var(--color-accent);
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            margin-top: 4px;
+        }
+
+        /* ===== PHOTO GALLERY ===== */
+        .gallery {
+            background: var(--color-bg);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 4/3;
+            background: var(--color-bg-card);
+        }
+
+        .gallery-item.tall {
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .gallery-item.wide {
+            grid-column: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(80%) sepia(15%);
+            transition: all 0.6s;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(40%) sepia(8%);
+            transform: scale(1.05);
+        }
+
+        .gallery-item .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(14, 14, 14, 0.9) 0%,
+                rgba(14, 14, 14, 0) 60%
+            );
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== TESTIMONIALS / VOICES ===== */
+        .voices {
+            background: var(--color-bg-light);
+            position: relative;
+        }
+
+        .voices::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--color-accent), transparent);
+        }
+
+        .testimony-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .testimony-card {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            padding: 40px;
+            position: relative;
+            transition: border-color 0.4s;
+        }
+
+        .testimony-card:hover {
+            border-color: var(--color-accent);
+        }
+
+        .testimony-card .quote-mark {
+            font-family: var(--font-heading);
+            font-size: 5rem;
+            color: var(--color-accent);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 24px;
+            line-height: 1;
+        }
+
+        .testimony-card blockquote {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--color-sepia);
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimony-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .testimony-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: grayscale(100%) sepia(20%);
+            border: 2px solid var(--color-accent);
+        }
+
+        .testimony-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .testimony-detail {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== DAILY LIFE SECTION ===== */
+        .daily-life {
+            background: var(--color-bg);
+        }
+
+        .life-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .life-card {
+            display: flex;
+            gap: 24px;
+            padding: 32px;
+            background: var(--color-bg-light);
+            border-left: 3px solid var(--color-accent);
+            transition: transform 0.3s;
+        }
+
+        .life-card:hover {
+            transform: translateX(8px);
+        }
+
+        .life-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .life-card h4 {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: var(--color-accent-light);
+        }
+
+        .life-card p {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline-section {
+            background: var(--color-bg-light);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--color-border);
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+
+        .timeline-content {
+            width: 45%;
+            padding: 24px;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 14px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            border: 3px solid var(--color-bg-light);
+            z-index: 2;
+        }
+
+        .timeline-date {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--color-accent);
+            margin-bottom: 8px;
+        }
+
+        .timeline-content h4 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+        }
+
+        /* ===== FEATURED STORY ===== */
+        .featured-story {
+            background: var(--color-bg);
+            position: relative;
+        }
+
+        .story-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-image {
+            position: relative;
+        }
+
+        .story-image img {
+            width: 100%;
+            filter: grayscale(60%) sepia(15%);
+        }
+
+        .story-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid var(--color-accent);
+            z-index: -1;
+        }
+
+        .story-text h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+
+        .story-text p {
+            color: var(--color-text-muted);
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .story-text .highlight {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--color-sepia);
+            font-style: italic;
+            border-left: 3px solid var(--color-accent);
+            padding-left: 20px;
+            margin: 32px 0;
+        }
+
+        /* ===== LEGACY SECTION ===== */
+        .legacy {
+            background: var(--color-bg-light);
+            text-align: center;
+        }
+
+        .legacy .section-subtitle {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .legacy-image {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .legacy-image img {
+            width: 100%;
+            filter: grayscale(30%);
+        }
+
+        .legacy-text {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .legacy-text p {
+            color: var(--color-text-muted);
+            margin-bottom: 16px;
+        }
+
+        .legacy-quote {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-style: italic;
+            color: var(--color-sepia);
+            max-width: 700px;
+            margin: 60px auto 16px;
+            line-height: 1.6;
+        }
+
+        .legacy-quote-author {
+            color: var(--color-accent);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESOURCES ===== */
+        .resources {
+            background: var(--color-bg);
+        }
+
+        .resource-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .resource-card {
+            background: var(--color-bg-light);
+            border: 1px solid var(--color-border);
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-4px);
+        }
+
+        .resource-card .resource-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .resource-card h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        .resource-card p {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            margin-bottom: 20px;
+        }
+
+        .resource-link {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--color-accent);
+            padding-bottom: 2px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--color-bg);
+            border-top: 1px solid var(--color-border);
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        footer .footer-message {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--color-sepia);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        footer .footer-links a {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+
+        footer .copyright {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            opacity: 0.6;
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80vh;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            font-size: 2rem;
+            color: var(--color-text);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--color-accent);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .context-grid,
+            .story-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .life-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .resource-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .testimony-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--color-bg);
+                flex-direction: column;
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item.wide {
+                grid-column: span 1;
+            }
+
+            .gallery-item.tall {
+                grid-row: span 1;
+                aspect-ratio: 4/3;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: column;
+                text-align: left;
+                padding-left: 50px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .stat-row {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .story-image::after {
+                display: none;
+            }
+        }
+
+        /* Japanese character decorative element */
+        .jp-char {
+            font-size: 6rem;
+            color: var(--color-accent);
+            opacity: 0.07;
+            font-family: serif;
+            position: absolute;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="nav-logo">Manzanar</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#history">History</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#voices">Voices</a></li>
+                <li><a href="#daily-life">Daily Life</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#legacy">Legacy</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg">
+            <!-- Ansel Adams photograph of Manzanar (public domain, Library of Congress) -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Ansel_Adams_-_Manzanar_street_scene%2C_clouds_%28LOC%29.jpg/1280px-Ansel_Adams_-_Manzanar_street_scene%2C_clouds_%28LOC%29.jpg"
+                 alt="Black and white photograph of Manzanar internment camp barracks with dramatic clouds, taken by Ansel Adams"
+                 onerror="this.style.display='none'">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">1942 — 1945</p>
+            <h1>Voices Behind<br>the <em>Wire</em></h1>
+            <p class="hero-subtitle">
+                Remembering the 10,000 Japanese Americans imprisoned at Manzanar —
+                their resilience, their stories, and the lessons they left behind.
+            </p>
+            <a href="#history" class="hero-cta">Explore Their Stories</a>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- HISTORY / CONTEXT -->
+    <section class="context" id="history">
+        <div class="container">
+            <div class="context-grid">
+                <div class="context-text fade-in-left">
+                    <p class="section-eyebrow">Historical Context</p>
+                    <h2 class="section-title">A Dark Chapter in American History</h2>
+                    <p>Following the attack on Pearl Harbor on December 7, 1941, fear and racial
+                        prejudice swept across the United States. On February 19, 1942, President
+                        Franklin D. Roosevelt signed Executive Order 9066, authorizing the forced
+                        removal and incarceration of approximately 120,000 Japanese Americans —
+                        two-thirds of whom were U.S. citizens — from the West Coast.</p>
+                    <p>Manzanar, located in California's Owens Valley between the Sierra Nevada
+                        and the Inyo Mountains, was one of ten War Relocation Authority camps.
+                        Families were given just days to dispose of their homes, businesses, and
+                        possessions before being transported to the desolate camp surrounded by
+                        barbed wire and guard towers.</p>
+                    <p>For over three years, men, women, and children endured extreme heat, bitter
+                        cold, dust storms, and the profound injustice of imprisonment in their own
+                        country — without charge, without trial, without due process.</p>
+                    <div class="stat-row">
+                        <div class="stat">
+                            <span class="stat-number">10,046</span>
+                            <span class="stat-label">People Imprisoned</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">36</span>
+                            <span class="stat-label">Blocks of Barracks</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">146</span>
+                            <span class="stat-label">Deaths at Manzanar</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="context-image fade-in-right">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Poster_for_exclusion_order_for_Japanese_and_Japanese-Americans%2C_1942.jpg/800px-Poster_for_exclusion_order_for_Japanese_and_Japanese-Americans%2C_1942.jpg"
+                         alt="Exclusion order poster posted in 1942 directing Japanese Americans to report for relocation"
+                         onerror="this.parentElement.style.background='var(--color-bg-card)'; this.parentElement.style.minHeight='400px'; this.alt='Civilian Exclusion Order poster, 1942'">
+                    <div class="image-caption">
+                        Civilian Exclusion Order posted in San Francisco, 1942.
+                        Photo: National Archives
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <p class="section-eyebrow fade-in">Through the Lens</p>
+            <h2 class="section-title fade-in">Photographs of Manzanar</h2>
+            <p class="section-subtitle fade-in">
+                Many of these images were captured by photographer Ansel Adams in 1943
+                and by Dorothea Lange, whose photographs were impounded by the U.S. Army
+                for fear they would generate sympathy for the internees.
+            </p>
+
+            <div class="gallery-grid">
+                <!-- Image 1: Manzanar from guard tower -->
+                <div class="gallery-item tall fade-in" onclick="openLightbox(this)">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Ansel_Adams_-_Manzanar_-_barracks.jpg/640px-Ansel_Adams_-_Manzanar_-_barracks.jpg"
+                         alt="Manzanar barracks photographed by Ansel Adams showing rows of wooden buildings against mountain backdrop"
+                         onerror="handleImgError(this, 'Manzanar Barracks — Ansel Adams, 1943')">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Camp Barracks</h4>
+                            <p>Ansel Adams, 1943</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 2: Farm workers -->
+                <div class="gallery-item fade-in" onclick="openLightbox(this)">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Ansel_Adams_-_Manzanar_-_farm_workers.jpg/640px-Ansel_Adams_-_Manzanar_-_farm_workers.jpg"
+                         alt="Japanese American internees working on the farm at Manzanar"
+                         onerror="handleImgError(this, 'Farm Workers at Manzanar — Ansel Adams, 1943')">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Farm Workers</h4>
+                            <p>Internees cultivated the desert land</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 3: Dust storm -->
+                <div class="gallery-item fade-in" onclick="openLightbox(this)">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Dorothea_Lange_Manzanar.jpg/640px-Dorothea_Lange_Manzanar.jpg"
+                         alt="Dust storm at Manzanar internment camp photographed by Dorothea Lange"
+                         onerror="handleImgError(this, 'Dust Storm, Manzanar — Dorothea Lange, 1942')">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Dust Storm</h4>
+                            <p>Dorothea Lange, 1942</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 4: Japanese garden -->
+                <div class="gallery-item wide fade-in" onclick="openLightbox(this)">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Manzanar_shrine.jpg/1280px-Manzanar_shrine.jpg"
+                         alt="The Manzanar cemetery monument — a white obelisk memorial with Japanese characters"
+                         onerror="handleImgError(this, 'Manzanar Cemetery Monument — Soul Consoling Tower')">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Soul Consoling Tower</h4>
+                            <p>Cemetery monument built by internees in 1943</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 5 -->
+                <div class="gallery-item fade-in" onclick="openLightbox(this)">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Lange-ManzanarFlag-1942.jpg/640px-Lange-ManzanarFlag-1942.jpg"
+                         alt="Japanese American man pledging allegiance to the American flag at Manzanar"
+                         onerror="handleImgError(this, 'Pledge of Allegiance at Manzanar — Dorothea Lange, 1942')">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Pledge of Allegiance</h4>
+                            <p>Dorothea Lange, 1942</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 6 -->
+                <div class="gallery-item fade-in" onclick="openLightbox(this)">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Ansel_Adams_-_Manzanar_-_nurse.jpg/640px-Ansel_Adams_-_Manzanar_-_nurse.jpg"
+                         alt="A nurse at the Manzanar hospital, photographed by Ansel Adams"
+                         onerror="handleImgError(this, 'Nurse at Manzanar Hospital — Ansel Adams, 1943')">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Camp Hospital</h4>
+                            <p>Ansel Adams, 1943</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 7 -->
+                <div class="gallery-item fade-in" onclick="openLightbox(this)">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Manzanar_baseball_1943.jpg/640px-Manzanar_baseball_1943.jpg"
+                         alt="Baseball game at Manzanar internment camp"
+                         onerror="handleImgError(this, 'Baseball at Manzanar, 1943')">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>America's Pastime</h4>
+                            <p>Baseball helped maintain normalcy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image 8 -->
+                <div class="gallery-item fade-in" onclick="openLightbox(this)">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Ansel_Adams_-_Manzanar_-_Pleasure_Park.jpg/640px-Ansel_Adams_-_Manzanar_-_Pleasure_Park.jpg"
+                         alt="Japanese garden created by internees at Manzanar, photographed by Ansel Adams"
+                         onerror="handleImgError(this, 'Pleasure Park Gardens — Ansel Adams, 1943')">
+                    <div class="gallery-overlay">
+                        <div>
+                            <h4>Pleasure Park</h4>
+                            <p>Gardens created by internees</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 32px; font-size: 0.8rem; color: var(--color-text-muted);">
+                Photographs by Ansel Adams & Dorothea Lange — Public Domain, Library of Congress
+            </p>
+        </div>
+    </section>
+
+    <!-- VOICES / TESTIMONIALS -->
+    <section class="voices" id="voices">
+        <div class="container">
+            <div style="text-align: center;">
+                <p class="section-eyebrow fade-in">In Their Own Words</p>
+                <h2 class="section-title fade-in">Voices of Manzanar</h2>
+                <p class="section-subtitle fade-in" style="margin-left: auto; margin-right: auto;">
+                    The memories of those who lived behind the barbed wire — their pain,
+                    their resilience, and their enduring humanity.
+                </p>
+            </div>
+
+            <div class="testimony-cards">
+                <div class="testimony-card fade-in">
+                    <span class="quote-mark">"</span>
+                    <blockquote>
+                        We looked at the camp and we couldn't believe our eyes. There were
+                        rows and rows of tar-papered barracks, surrounded by barbed wire
+                        fences and guard towers. The wind was blowing so hard, the dust was
+                        everywhere. I remember my mother just stood there and cried.
+                    </blockquote>
+                    <div class="testimony-author">
+                        <div>
+                            <div class="testimony-name">Jeanne Wakatsuki Houston</div>
+                            <div class="testimony-detail">Age 7 at internment • Author of <em>Farewell to Manzanar</em></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimony-card fade-in">
+                    <span class="quote-mark">"</span>
+                    <blockquote>
+                        We had to eat in a mess hall. My family could never eat together again
+                        as a family. The children would eat with other children. Pretty soon
+                        the family structure began to crumble. That's one of the things that
+                        hurt the most.
+                    </blockquote>
+                    <div class="testimony-author">
+                        <div>
+                            <div class="testimony-name">George Takei</div>
+                            <div class="testimony-detail">Age 5 at internment • Actor & activist</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimony-card fade-in">
+                    <span class="quote-mark">"</span>
+                    <blockquote>
+                        I remember the searchlights at night, sweeping across our barracks.
+                        I was just a child, but I understood that those lights were watching us,
+                        that we were considered the enemy. In our own country. That feeling
+                        never completely goes away.
+                    </blockquote>
+                    <div class="testimony-author">
+                        <div>
+                            <div class="testimony-name">Mary Kageyama Nomura</div>
+                            <div class="testimony-detail">Known as the "Songbird of Manzanar"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimony-card fade-in">
+                    <span class="quote-mark">"</span>
+                    <blockquote>
+                        My father had built a successful business over twenty years. When the
+                        order came, he had to sell everything in two weeks. Everything he'd
+                        worked for his entire life, gone. He never recovered from that. Not
+                        financially, not emotionally.
+                    </blockquote>
+                    <div class="testimony-author">
+                        <div>
+                            <div class="testimony-name">Sue Kunitomi Embrey</div>
+                            <div class="testimony-detail">Manzanar Committee founder & activist</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimony-card fade-in">
+                    <span class="quote-mark">"</span>
+                    <blockquote>
+                        We made the best of it. We created gardens in the desert, organized
+                        schools, played baseball, put on talent shows. We were determined to
+                        maintain our dignity. But make no mistake — it was a prison, and we
+                        were prisoners.
+                    </blockquote>
+                    <div class="testimony-author">
+                        <div>
+                            <div class="testimony-name">Ralph Lazo</div>
+                            <div class="testimony-detail">Non-Japanese American who voluntarily entered Manzanar</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimony-card fade-in">
+                    <span class="quote-mark">"</span>
+                    <blockquote>
+                        When we finally left camp, we had nothing to go back to. No home,
+                        no job, no community. Signs in store windows said 'No Japs Allowed.'
+                        The war was over, but for us, the suffering continued for years.
+                    </blockquote>
+                    <div class="testimony-author">
+                        <div>
+                            <div class="testimony-name">Shi Nomura</div>
+                            <div class="testimony-detail">Manzanar internee, 1942-1945</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DAILY LIFE -->
+    <section class="daily-life" id="daily-life">
+        <div class="container">
+            <div style="text-align: center;">
+                <p class="section-eyebrow fade-in">Behind the Barbed Wire</p>
+                <h2 class="section-title fade-in">Daily Life at Manzanar</h2>
+                <p class="section-subtitle fade-in" style="margin-left: auto; margin-right: auto;">
+                    Despite unimaginable circumstances, internees built a community —
+                    finding purpose, creating beauty, and preserving their humanity.
+                </p>
+            </div>
+
+            <div class="life-grid">
+                <div class="life-card fade-in">
+                    <div class="life-icon">🏠</div>
+                    <div>
+                        <h4>Living Conditions</h4>
+                        <p>Families were housed in 20×25 foot rooms in tar-paper barracks,
+                            with no plumbing or cooking facilities. Up to eight people shared
+                            a single room, separated from neighbors by thin partitions that
+                            didn't reach the ceiling.</p>
+                    </div>
+                </div>
+
+                <div class="life-card fade-in">
+                    <div class="life-icon">🍚</div>
+                    <div>
+                        <h4>Mess Hall Meals</h4>
+                        <p>All meals were served in communal mess halls. The food was often
+                            unfamiliar — canned vegetables, mass-produced bread. Issei
+                            (first-generation) cooks worked to prepare Japanese dishes when
+                            possible, providing a taste of home.</p>
+                    </div>
+                </div>
+
+                <div class="life-card fade-in">
+                    <div class="life-icon">📚</div>
+                    <div>
+                        <h4>Schools & Education</h4>
+                        <p>Children attended schools set up within the camp, often taught by
+                            internee teachers and a few outside volunteers. Despite shortages
+                            of books and supplies, education continued — a testament to the
+                            community's commitment to the future.</p>
+                    </div>
+                </div>
+
+                <div class="life-card fade-in">
+                    <div class="life-icon">🌸</div>
+                    <div>
+                        <h4>Gardens & Beauty</h4>
+                        <p>Internees transformed the harsh desert landscape, creating elaborate
+                            Japanese gardens with pools, bridges, and carefully arranged stones.
+                            These gardens were acts of resistance — assertions of beauty and
+                            culture in a place designed to strip them away.</p>
+                    </div>
+                </div>
+
+                <div class="life-card fade-in">
+                    <div class="life-icon">⚾</div>
+                    <div>
+                        <h4>Sports & Recreation</h4>
+                        <p>Baseball leagues, basketball, football, and judo kept the community
+                            active. The camp had multiple baseball diamonds, and games drew
+                            large crowds — providing rare moments of normalcy and joy.</p>
+                    </div>
+                </div>
+
+                <div class="life-card fade-in">
+                    <div class="life-icon">🎭</div>
+                    <div>
+                        <h4>Arts & Culture</h4>
+                        <p>Artists created works from found materials. Musicians performed.
+                            Writers published the <em>Manzanar Free Press</em> newspaper. Cultural
+                            traditions like Obon festivals continued, maintaining connections to
+                            Japanese heritage.</p>
+                    </div>
+                </div>
+
+                <div class="life-card fade-in">
+                    <div class="life-icon">💼</div>
+                    <div>
+                        <h4>Camp Employment</h4>
+                        <p>Internees worked as cooks, doctors, nurses, teachers, and farmers —
+                            earning between $12 and $19 per month. They ran the camp's
+                            cooperative stores, hospital, and a garment factory producing
+                            military camouflage nets.</p>
+                    </div>
+                </div>
+
+                <div class="life-card fade-in">
+                    <div class="life-icon">🌡️</div>
+                    <div>
+                        <h4>Harsh Environment</h4>
+                        <p>Temperatures soared above 100°F in summer and dropped below freezing
+                            in winter. Violent dust storms regularly swept through the camp,
+                            filling barracks with sand. The thin walls offered little protection
+                            from the extreme Owens Valley climate.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED STORY -->
+    <section class="featured-story">
+        <div class="container">
+            <div class="story-layout">
+                <div class="story-image fade-in-left">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Lange-FamilyAtManzanar-1942.jpg/611px-Lange-FamilyAtManzanar-1942.jpg"
+                         alt="Japanese American family at Manzanar, photographed by Dorothea Lange in 1942"
+                         onerror="handleImgError(this, 'Japanese American family arriving at Manzanar — Dorothea Lange, 1942')">
+                </div>
+                <div class="story-text fade-in-right">
+                    <p class="section-eyebrow">Featured Story</p>
+                    <h3>The Wakatsuki Family: <em>Farewell to Manzanar</em></h3>
+                    <p>In 1942, seven-year-old Jeanne Wakatsuki and her family were among the first
+                        Japanese Americans to arrive at Manzanar. Her father, Ko Wakatsuki, a fisherman
+                        from Terminal Island, had already been arrested by the FBI and detained at Fort
+                        Lincoln in North Dakota.</p>
+
+                    <div class="highlight">
+                        "The name Manzanar meant nothing to us when we left. We didn't know where
+                        we were going, what we were going to do... I remember my older brothers and
+                        sisters, the shock on their faces."
+                    </div>
+
+                    <p>The Wakatsuki family spent three and a half years at Manzanar. Jeanne later
+                        co-authored <em>Farewell to Manzanar</em> with her husband James D. Houston,
+                        one of the first widely-read accounts of the internment experience. The memoir
+                        became required reading in schools across America.</p>
+                    <p>Her story illuminated how internment shattered family structures, how the loyalty
+                        questionnaire tore communities apart, and how the scars of incarceration lasted
+                        long after the gates opened.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <div style="text-align: center;">
+                <p class="section-eyebrow fade-in">Chronicle</p>
+                <h2 class="section-title fade-in">Timeline of Events</h2>
+                <p class="section-subtitle fade-in" style="margin-left: auto; margin-right: auto;">
+                    From the attack on Pearl Harbor to the redress movement — key moments
+                    in the story of Japanese American incarceration.
+                </p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">December 7, 1941</div>
+                        <h4>Attack on Pearl Harbor</h4>
+                        <p>Japan attacks the U.S. naval base at Pearl Harbor, Hawaii.
+                            Within hours, the FBI begins arresting Japanese American
+                            community leaders, fishermen, and Buddhist priests.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">February 19, 1942</div>
+                        <h4>Executive Order 9066</h4>
+                        <p>President Roosevelt signs the executive order authorizing the
+                            Secretary of War to designate military areas and exclude
+                            any persons from them — the legal basis for mass incarceration.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">March 21, 1942</div>
+                        <h4>Manzanar Opens</h4>
+                        <p>Manzanar becomes the first of ten War Relocation Authority
+                            camps. The first internees arrive to find hastily constructed
+                            barracks in a windswept desert valley.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">December 5-6, 1942</div>
+                        <h4>The Manzanar Riot</h4>
+                        <p>Tensions erupt over accusations of collaboration with camp
+                            authorities. Military police fire into a crowd, killing two
+                            internees and wounding at least ten others.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">1943</div>
+                        <h4>Loyalty Questionnaire</h4>
+                        <p>The controversial "loyalty questionnaire" divides families
+                            and communities. Questions 27 and 28 force impossible choices
+                            and tear apart the fabric of camp life.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">December 18, 1944</div>
+                        <h4>Supreme Court Ruling</h4>
+                        <p>In <em>Ex parte Endo</em>, the Supreme Court rules the government
+                            cannot detain loyal citizens. The War Department announces the
+                            end of mass exclusion from the West Coast.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">November 21, 1945</div>
+                        <h4>Manzanar Closes</h4>
+                        <p>The last internees leave Manzanar. Many have nowhere to go —
+                            their homes, businesses, and communities destroyed. They face
+                            continued discrimination upon release.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">August 10, 1988</div>
+                        <h4>Civil Liberties Act</h4>
+                        <p>President Reagan signs the Civil Liberties Act, officially
+                            apologizing on behalf of the U.S. government and providing
+                            $20,000 in reparations to each surviving internee.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-in">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">1992</div>
+                        <h4>National Historic Site</h4>
+                        <p>Manzanar is established as a National Historic Site by the
+                            National Park Service, ensuring the stories of those
+                            incarcerated here will never be forgotten.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEGACY -->
+    <section class="legacy" id="legacy">
+        <div class="container">
+            <p class="section-eyebrow fade-in">Never Forget</p>
+            <h2 class="section-title fade-in">Legacy & Remembrance</h2>
+            <p class="section-subtitle fade-in">
+                The story of Manzanar is not just history — it is a continuing
+                lesson about civil liberties, racial prejudice, and the
+                fragility of constitutional rights.
+            </p>
+
+            <div class="legacy-image fade-in">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Manzanar_Entry.jpg/1280px-Manzanar_Entry.jpg"
+                     alt="Manzanar National Historic Site entrance with guard house and mountains in the background"
+                     onerror="handleImgError(this, 'Manzanar National Historic Site entrance — present day')">
+            </div>
+
+            <div class="legacy-text fade-in">
+                <p>Today, Manzanar stands as a powerful reminder of what happens when fear
+                    overrides justice. The camp's remnants — stone foundations, garden ruins,
+                    and the haunting cemetery monument — bear witness to the lives disrupted
+                    and the constitutional rights violated.</p>
+                <p>Every year since 1969, the Manzanar Pilgrimage brings together former
+                    internees, their descendants, and people of all backgrounds to honor
+                    those who suffered and to recommit to protecting the civil liberties of
+                    all people.</p>
+                <p>The interpretive center, opened in 2004, preserves thousands of artifacts,
+                    photographs, and oral histories — ensuring that the voices of Manzanar
+                    continue to be heard by generations to come.</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="legacy-quote fade-in">
+                "If we believe in America, if we believe in equality and democracy,
+                if we believe in law and justice, then each of us, when we see or
+                hear bigotry, must speak up, must speak out."
+            </p>
+            <p class="legacy-quote-author fade-in">— Norman Mineta, former Secretary of Transportation,<br>
+                internee at age 10</p>
+        </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section class="resources" id="resources">
+        <div class="container">
+            <div style="text-align: center;">
+                <p class="section-eyebrow fade-in">Learn More</p>
+                <h2 class="section-title fade-in">Resources & Further Reading</h2>
+                <p class="section-subtitle fade-in" style="margin-left: auto; margin-right: auto;">
+                    Continue exploring the history and legacy of Manzanar and the
+                    Japanese American incarceration experience.
+                </p>
+            </div>
+
+            <div class="resource-cards">
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">🏛️</div>
+                    <h4>Manzanar National Historic Site</h4>
+                    <p>Visit the official National Park Service site for Manzanar,
+                        including virtual tours, educational resources, and
+                        information about visiting in person.</p>
+                    <a href="https://www.nps.gov/manz/" target="_blank" class="resource-link">Visit NPS.gov →</a>
+                </div>
+
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">📖</div>
+                    <h4>Farewell to Manzanar</h4>
+                    <p>Jeanne Wakatsuki Houston's memoir remains one of the most
+                        powerful first-person accounts of life at Manzanar. Essential
+                        reading for understanding this history.</p>
+                    <a href="#" class="resource-link">Find the Book →</a>
+                </div>
+
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">📷</div>
+                    <h4>Ansel Adams Collection</h4>
+                    <p>The Library of Congress holds Ansel Adams' complete collection
+                        of Manzanar photographs — over 200 images capturing the
+                        humanity of the internees.</p>
+                    <a href="https://www.loc.gov/pictures/collection/manz/" target="_blank" class="resource-link">View Collection →</a>
+                </div>
+
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">🎬</div>
+                    <h4>Densho Archive</h4>
+                    <p>A digital archive of oral histories, photographs, documents,
+                        and newspapers from the Japanese American experience during
+                        World War II and beyond.</p>
+                    <a href="https://densho.org/" target="_blank" class="resource-link">Visit Densho →</a>
+                </div>
+
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">🗃️</div>
+                    <h4>National Archives</h4>
+                    <p>Access primary source documents including Executive Order 9066,
+                        WRA records, Dorothea Lange's censored photographs, and
+                        official government correspondence.</p>
+                    <a href="https://www.archives.gov/research/japanese-americans" target="_blank" class="resource-link">Explore Archives →</a>
+                </div>
+
+                <div class="resource-card fade-in">
+                    <div class="resource-icon">🕊️</div>
+                    <h4>Annual Pilgrimage</h4>
+                    <p>Since 1969, the Manzanar Committee has organized an annual
+                        pilgrimage to the camp site — a day of remembrance, education,
+                        and community solidarity.</p>
+                    <a href="https://manzanarcommittee.org/" target="_blank" class="resource-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p class="footer-message">
+                "Let it not happen again."<br>
+                <small style="color: var(--color-text-muted);">
+                    — Inscription on the Manzanar cemetery monument
+                </small>
+            </p>
+            <div class="footer-links">
+                <a href="#history">History</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#voices">Voices</a>
+                <a href="#daily-life">Daily Life</a>
+                <a href="#timeline">Timeline</a>
+                <a href="#legacy">Legacy</a>
+            </div>
+            <div class="divider" style="margin: 24px auto;"></div>
+            <p class="copyright">
+                This website is an educational resource created to preserve the memory
+                of those who were incarcerated at Manzanar War Relocation Center.<br>
+                Historical photographs are in the public domain via the Library of Congress
+                & Wikimedia Commons.<br><br>
+                © 2024 Manzanar Remembrance Project
+            </p>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <img id="lightbox-img" src="" alt="">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // === NAV SCROLL EFFECT ===
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // === MOBILE NAV TOGGLE ===
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        // Close mobile nav on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // === SCROLL ANIMATIONS (Intersection Observer) ===
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -60px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // === LIGHTBOX ===
+        function openLightbox(item) {
+            const img = item.querySelector('img');
+            const overlay = item.querySelector('.gallery-overlay');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+
+            if (overlay) {
+                const h4 = overlay.querySelector('h4');
+                const p = overlay.querySelector('p');
+                lightboxCaption.textContent = (h4 ? h4.textContent : '') +
+                    (p ? ' — ' + p.textContent : '');
+            }
+
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // === IMAGE ERROR HANDLER ===
+        function handleImgError(img, caption) {
+            const placeholder = document.createElement('div');
+            placeholder.style.cssText = `
+                width: 100%; height: 100%; min-height: 250px;
+                background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+                display: flex; align-items: center; justify-content: center;
+                flex-direction: column; padding: 32px; text-align: center;
+            `;
+            placeholder.innerHTML = `
+                <div style="font-size: 2.5rem; margin-bottom: 16px; opacity: 0.3;">📷</div>
+                <div style="font-size: 0.85rem; color: #9a9087; font-style: italic;
+                    max-width: 250px; line-height: 1.5;">${caption}</div>
+            `;
+            img.parentNode.replaceChild(placeholder, img);
+        }
+
+        // === COUNTER ANIMATION ===
+        function animateCounters() {
+            document.querySelectorAll('.stat-number').forEach(counter => {
+                const target = counter.textContent.replace(/,/g, '');
+                const num = parseInt(target);
+                if (isNaN(num)) return;
+
+                let current = 0;
+                const increment = Math.ceil(num / 60);
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= num) {
+                        counter.textContent = num.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = current.toLocaleString();
+                    }
+                }, 30);
+            });
+        }
+
+        // Trigger counter animation when stats are visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statRow = document.querySelector('.stat-row');
+        if (statRow) statsObserver.observe(statRow);
+    </script>
+</body>
+</html>
